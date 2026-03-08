@@ -1,6 +1,5 @@
 package com.lowelltyner.rates.config
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.lowelltyner.rates.model.Rates
 import com.lowelltyner.rates.service.RateAndPriceService
 import org.slf4j.Logger
@@ -8,16 +7,16 @@ import org.slf4j.LoggerFactory
 import org.springframework.boot.CommandLineRunner
 import org.springframework.core.io.ClassPathResource
 import org.springframework.stereotype.Component
+import tools.jackson.databind.ObjectMapper
 import java.io.File
 
 @Component
-class SeedDataCommandLineRunner(private val rapService: RateAndPriceService) : CommandLineRunner{
+class SeedDataCommandLineRunner(private val rapService: RateAndPriceService, private val objectMapper: ObjectMapper) : CommandLineRunner{
 
     private val logger: Logger = LoggerFactory.getLogger(SeedDataCommandLineRunner::class.java)
 
-    override fun run(vararg args: String?) {
+    override fun run(vararg args: String) {
         logger.info("Seeding supplied or default rate data")
-        val objectMapper = ObjectMapper()
         val dir = File(System.getProperty("user.dir"))
         logger.info("Looking for user supplied rates file in :" + dir.absolutePath);
         val userJsonFile = dir.listFiles { _, n -> n.endsWith("rate.json", true) }?.firstOrNull()
